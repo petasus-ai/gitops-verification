@@ -1,0 +1,35 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: gt-meta
+data:
+  pool: vf-pool
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: gt-web
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: gt-web}}
+  template:
+    metadata: {labels: {app: gt-web}}
+    spec:
+      terminationGracePeriodSeconds: 5
+      schedulingGates:
+      - name: verify.petasus.io/hold
+      containers:
+      - name: main
+        image: edgestack.harbor.core:32443/library/registry.tde.sktelecom.com/petasus/ks-console:dev
+        imagePullPolicy: IfNotPresent
+        command: ["sh", "-c", "trap 'exit 0' TERM; while true; do sleep 5; done"]
+        resources: {requests: {cpu: 10m, memory: 16Mi}, limits: {cpu: 100m, memory: 64Mi}}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: gt-svc
+spec:
+  selector: {app: consumer}
+  ports:
+  - {name: http, port: 8080, targetPort: 8080}

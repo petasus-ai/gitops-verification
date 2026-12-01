@@ -1,0 +1,16 @@
+apiVersion: stacks.kubesphere.io/v1alpha1
+kind: Stack
+metadata:
+  annotations:
+    argocd.argoproj.io/sync-options: Prune=false,Delete=false
+    stacks.kubesphere.io/git-path: stacks/default/vf-gitm.yaml
+  name: vf-gitm
+spec:
+  owner: admin
+  parameters:
+    id: gitm
+    message: one
+  template:
+    name: vf-small
+    version: 0.1.0
+  workspace: vf-ws

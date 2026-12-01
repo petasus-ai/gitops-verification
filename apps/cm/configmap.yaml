@@ -3,4 +3,4 @@ kind: ConfigMap
 metadata:
   name: gv-config
 data:
-  color: blue
+  color: green

@@ -9,7 +9,7 @@ spec:
   owner: admin
   parameters:
     id: gitm
-    message: one
+    message: two
   template:
     name: vf-small
     version: 0.1.0
